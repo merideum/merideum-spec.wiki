@@ -1,5 +1,5 @@
 # Introduction
-Merideum is a protocol and framework for accessing web APIs. The user writes requests using a dynamically typed programming language instead of a simple query language (in the case of GraphQL) or instead of routing and HTTP Methods (REST). The language is intended to mirror the API implementation such that accessing the API matches the same behavior (and similar syntax) used within its implementation. This allows the user to do math operations, conditions, loops, and manipulate the response within the body of the request.
+Merideum is a protocol and framework for accessing web APIs. The user writes requests using a dynamically typed programming language instead of a simple query language (in the case of GraphQL) or instead of routing and HTTP Methods (REST). The language is intended to mirror the API implementation such that accessing the API matches the same behavior (and similar syntax) used within its implementation. This allows the requester to do math operations, conditions, loops, and manipulate the response within the body of the request.
 
 Example:
 ```
