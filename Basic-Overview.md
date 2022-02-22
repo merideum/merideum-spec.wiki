@@ -95,8 +95,10 @@ Example successful response:
         "id": "123456789"
     }
 }
+```
 
 Example unsuccessful response:
+
 ```json
 {
     "errors": [
