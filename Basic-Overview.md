@@ -43,16 +43,63 @@ Going one step further, federation gives Merideum the power to federate requests
 Example:
 ```
 {
-    inject oldWidgetApiWrapper: OldWidgetApiWrapper                          // 1
-    inject newGraphQLWidgetQuery: NewGraphQLWidgetQuery                      // 2
+    inject oldWidgetService: WidgetService                                   // 1
+    inject newGraphQLWidgetQuery: GraphQLWidgetQuery                         // 2
  
     val oldId: String = oldWidgetApiWrapper.getEntityByName("Joe")           // 3
     val entityGraph: Object = newGraphQLWidgetQuery.getWidgetByOldId(oldId)  // 4
 
-    if (entityGraph.response.status == 200) {                                // 5
-        output widget = entityGraph.response.body                            // 6
+    if (entityGraph.data != null) {                                          // 5
+        output widget = entityGraph.data                                     // 6
     } else {
         error message = "The Widget could not be found by oldId: $oldId"     // 7
         fail()                                                               // 8
     }
+}
+```
+
+1. The `WidgetService` is injected into the request body. It is a wrapper for a call to an old REST API:
+```kotlin
+class WidgetService(client: WebClient) {
+
+    fun getEntityByName(name: String): HttpResponse {
+        val response = client.execute("http://localhost:9090/widget?name=$name", HttpMethod.POST)
+
+        return response
+    }
+}
+```
+2. The `GraphQLWidgetQuery` is injected into the request body. It is a wrapper for a query to an Apollo Federated GraphQL Gateway:
+```kotlin
+class GraphQLWidgetQuery(client: GraphQLClient) {
+    
+    fun getWidgetByOldId(id: String): Widget? {
+        val response = client.execute("query { getWidgetByOldId(id:$id) { id } }")
+
+        return response.data
+    }
+}
+```
+
+3. Calls the `getEntityById` function from the injected `oldWidgetService` and sets the result to an immutable variable `oldId`.
+4. Calls the `getWidgetByOldId` function from the injected `newGraphQLWidgetQuery` and sets the result to an immutable variable `entityGraph`.
+5. Use an `if` statement to check if the `entityGraph` response is `null`.
+6. If the `entityGraph` is not `null`, output the value.
+7. If the `entityGraph` is `null`, send an error back on the response.
+8. The built-in `fail()` function stops the execution of the request immediately and sends a response with all errors.
+
+Example successful response:
+```json
+{
+    "widget": {
+        "id": "123456789"
+    }
+}
+
+Example unsuccessful response:
+```json
+{
+    "errors": [
+        "message": "The Widget could not be found by oldId: 123456789"
+    ]
 }
