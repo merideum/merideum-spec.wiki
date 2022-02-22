@@ -46,14 +46,14 @@ Example:
     inject oldWidgetService: WidgetService                                   // 1
     inject newGraphQLWidgetQuery: GraphQLWidgetQuery                         // 2
  
-    val oldId: String = oldWidgetApiWrapper.getEntityByName("Joe")           // 3
-    val entityGraph: Object = newGraphQLWidgetQuery.getWidgetByOldId(oldId)  // 4
+    const oldId: String = oldWidgetApiWrapper.getEntityByName("Joe")          // 3
+    const entityGraph: Object = newGraphQLWidgetQuery.getWidgetByOldId(oldId)  // 4
 
-    if (entityGraph.data != null) {                                          // 5
-        output widget = entityGraph.data                                     // 6
+    if (entityGraph.data != null) {                                           // 5
+        output widget = entityGraph.data                                      // 6
     } else {
-        error message = "The Widget could not be found by oldId: $oldId"     // 7
-        fail()                                                               // 8
+        error message = "The Widget could not be found by oldId: $oldId"      // 7
+        fail()                                                                // 8
     }
 }
 ```
