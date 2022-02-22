@@ -85,7 +85,7 @@ class GraphQLWidgetQuery(client: GraphQLClient) {
 4. Calls the `getWidgetByOldId` function from the injected `newGraphQLWidgetQuery` and sets the result to an immutable variable `entityGraph`.
 5. Use an `if` statement to check if the `entityGraph` response is `null`.
 6. If the `entityGraph` is not `null`, output the value.
-7. If the `entityGraph` is `null`, send an error back on the response.
+7. If the `entityGraph` is `null`, add an error to the response.
 8. The built-in `fail()` function stops the execution of the request immediately and sends a response with all errors.
 
 Example successful response:
