@@ -30,7 +30,7 @@ class HelloWorldService {
 Requests can be "saved" to the Merideum server to be reused later. These are called `contracts`. Contracts are immutable, can have parameters, and can be "trusted" by the server. This lets the server offload some of its logic (like input parsing and validation) to this new `contract layer` and reduce duplication and requests by telling clients to use the contracts instead.
 
 # Injectables
-`Injectables` are pieces of code that can be "injected" into the request to fulfill a function. This could be anything from retrieving data to evaluating complex business logic to saving data. An `injectable` can come from anywhere which makes community extensions and federation simple and easy.
+`Injectables` are APIs that can be "injected" into the request to fulfill a function. `Injectables` are fulfilled by the language-specific implementation of Merideum. This could be anything from retrieving data to evaluating complex business logic to saving data. An `injectable` can come from anywhere which makes community extensions and federation simple and easy.
 
 # Federation
 Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request.
