@@ -30,15 +30,15 @@ class HelloWorldService {
 Requests can be "saved" to the Merideum server to be reused later. These are called `contracts`. Contracts are immutable, can have parameters, and can be "trusted" by the server. This lets the server offload some of its logic (like input parsing and validation) to this new `contract layer` and reduce duplication and requests by telling clients to use the contracts instead.
 
 # Injectables
-`Injectables` are APIs that can be "injected" into the request to fulfill a function. `Injectables` are fulfilled by the language-specific implementation of Merideum. This could be anything from retrieving data to evaluating complex business logic to saving data. An `injectable` can come from anywhere which makes community extensions and federation simple and easy.
+`Injectables` are APIs that can be "injected" into the request to fulfill a function. `Injectables` are fulfilled by the language-specific implementation of Merideum. `Injectables` can do anything: retrieve data, evaluate complex business logic, save data to a database, etc. They are simply API interfaces.
 
 # Federation
 Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request.
 
 Example:
-> Someone has written a GraphQL client. They add it to the schema of a Merideum sub-service. Now the GraphQL client can be injected into a request to the federated server. The federated server will make a call to the sub-service to use that GraphQL client.
+> Someone has written a GraphQL client in C# and published it to Nuget. Someone else exposes that client as an `Injectable` in their C# Merideum sub-service. Now the GraphQL client can be injected in any request to the parent Merideum server.
 
-Going one step further, federation gives Merideum the power to federate requests to REST APIs, SOAP services, GraphQL services, RPCs, and any other web service since `Injectables` can live on any sub-service. This effectively allows teams to connect APIs that were previously disparate.
+Going one step further, federation gives Merideum the power to stitch together requests to REST APIs, SOAP services, GraphQL services, RPCs, and any other web service since `Injectables` can live on any sub-service. This effectively allows teams to connect APIs that were previously disparate. 
 
 Example:
 ```
