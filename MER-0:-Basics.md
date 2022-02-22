@@ -38,7 +38,7 @@ Merideum's abstract nature makes federation easy and federation is built-in to t
 Example:
 > Someone has written a GraphQL client in C# and published it to Nuget. Someone else exposes that client as an `Injectable` in their C# Merideum sub-service. Now the GraphQL client can be injected in any request to the parent Merideum server.
 
-Going one step further, federation gives Merideum the power to stitch together requests to REST APIs, SOAP services, GraphQL services, RPCs, and any other web service since `Injectables` can live on any sub-service. This effectively allows teams to connect APIs that were previously disparate. 
+Going one step further, federation gives Merideum the power to stitch together requests to REST APIs, SOAP services, GraphQL services, RPCs, and any other web service. This effectively allows teams to connect APIs that were previously disparate. 
 
 Example:
 ```
