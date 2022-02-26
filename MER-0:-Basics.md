@@ -43,17 +43,17 @@ Going one step further, federation gives Merideum the power to stitch together r
 Example:
 ```
 {
-    inject oldWidgetService: WidgetService                                   // 1
-    inject newGraphQLWidgetQuery: GraphQLWidgetQuery                         // 2
+    inject oldWidgetService: WidgetService                                     // 1
+    inject newGraphQLWidgetQuery: GraphQLWidgetQuery                           // 2
  
-    const oldId: String = oldWidgetApiWrapper.getEntityByName("Joe")          // 3
+    const oldId: String = oldWidgetApiWrapper.getEntityByName("Joe")           // 3
     const entityGraph: Object = newGraphQLWidgetQuery.getWidgetByOldId(oldId)  // 4
 
-    if (entityGraph.data != null) {                                           // 5
-        output widget = entityGraph.data                                      // 6
+    if (entityGraph.data != null) {                                            // 5
+        output widget = entityGraph.data                                       // 6
     } else {
-        error message = "The Widget could not be found by oldId: $oldId"      // 7
-        fail()                                                                // 8
+        error message = "The Widget could not be found by oldId: $oldId"       // 7
+        fail()                                                                 // 8
     }
 }
 ```
