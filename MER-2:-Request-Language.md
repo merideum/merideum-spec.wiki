@@ -104,10 +104,35 @@ const message = "Hello World!"
 output message = message
 ```
 Response (in JSON):
-
+```json
+{
+    "message": "Hello World!"
+}
+```
 If the variable name can match the output field name, the `output` statement can be simplified:
 ```
 const message = "Hello World!"
 
 output message
 ```
+All types will be converted to their JSON representation.
+```
+const person: Object {
+    name = "Bob"
+    age = 33
+    children: [String] = ["Tommy"]
+}
+
+output person
+```
+Response Body:
+```json
+{
+    "person": {
+        "name": "Bob",
+        "age": 33,
+        "children": [
+            "Tommy"
+        ]
+    }
+}
