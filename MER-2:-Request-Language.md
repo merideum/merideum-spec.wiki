@@ -97,7 +97,7 @@ Fields of a `const` variable type cannot be removed or added, even if the field 
 ## Nullability
 
 # Output
-The `output` keyword is used to capture a value that will be sent on the response ofa successful request.
+The `output` keyword is used to capture a value that will be sent on the response of a successful request.
 ```
 const message = "Hello World!"
 
