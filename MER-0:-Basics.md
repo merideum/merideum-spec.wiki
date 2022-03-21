@@ -33,7 +33,7 @@ Requests can be "saved" to the Merideum server to be reused later. These are cal
 `Injectables` are APIs that can be "injected" into the request to fulfill a function. `Injectables` are fulfilled by the language-specific implementation of Merideum. `Injectables` can do anything: retrieve data, evaluate complex business logic, save data to a database, etc. They are simply API interfaces.
 
 # Federation
-Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request.
+Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request if it is exposed as an `injectable` within Merideum.
 
 Example:
 > Someone has written a GraphQL client in C# and published it to Nuget. Someone else exposes that client as an `Injectable` in their C# Merideum sub-service. Now the GraphQL client can be injected in any request to the parent Merideum server.
