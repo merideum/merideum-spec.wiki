@@ -29,7 +29,7 @@ const myName: String = "Merideum"
 ```
 
 ## inject
-`inject` is used to denote a variable should come from an `injectable`.
+`inject` is used to denote a variable should reference an `injectable`.
 ```
 inject helloWorldService: HelloWorldService
 ```
