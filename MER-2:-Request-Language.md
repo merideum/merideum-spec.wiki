@@ -95,3 +95,17 @@ widget.bar += 70
 Fields of a `const` variable type cannot be removed or added, even if the field to be removed is a `var`.
 
 ## Nullability
+
+# Output
+The `output` keyword is used to capture a value that will be sent on the response ofa successful request.
+```
+const message = "Hello World!"
+
+output message = message
+```
+If the variable name can match the output field name, the `output` statement can be simplified:
+```
+const message = "Hello World!"
+
+output message
+```
