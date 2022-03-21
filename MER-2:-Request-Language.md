@@ -103,6 +103,8 @@ const message = "Hello World!"
 
 output message = message
 ```
+Response (in JSON):
+
 If the variable name can match the output field name, the `output` statement can be simplified:
 ```
 const message = "Hello World!"
