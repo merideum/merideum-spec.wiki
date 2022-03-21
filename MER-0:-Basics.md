@@ -63,7 +63,7 @@ Example:
 class WidgetService(client: WebClient) {
 
     fun getEntityByName(name: String): HttpResponse {
-        val response = client.execute("http://localhost:9090/widget?name=$name", HttpMethod.POST)
+        val response = client.execute("http://ancient.api.com/widget?name=$name", HttpMethod.POST)
 
         return response
     }
