@@ -117,7 +117,7 @@ output message
 ```
 All types will be converted to their JSON representation.
 ```
-const person: Object {
+const person: Object = {
     name = "Bob"
     age = 33
     children: [String] = ["Tommy"]
