@@ -63,7 +63,7 @@ The value of a field of an `object` can be obtained through dot-notation:
 ```
 const age = person.age
 ```
-The fields can also be array-referenced:
+The field value can also be obtained through array-notation:
 ```
 const age = person["age"]
 ```
