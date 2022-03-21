@@ -33,7 +33,7 @@ const myName: String = "Merideum"
 ```
 inject helloWorldService: HelloWorldService
 ```
-`inject` variables are very powerful and explained in the [injectables](https://github.com/merideum/merideum-spec/wiki/MER-4:-Injectables) page. `inject` variables are immutable.
+`inject` variables are very powerful and explained in the [Injectables](https://github.com/merideum/merideum-spec/wiki/MER-4:-Injectables) page. `inject` variables are immutable.
 
 # Types
 
