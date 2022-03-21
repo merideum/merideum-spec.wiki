@@ -34,3 +34,64 @@ const myName: String = "Merideum"
 inject helloWorldService: HelloWorldService
 ```
 `inject` variables are very powerful and explained in the [injectables](https://github.com/merideum/merideum-spec/wiki/MER-4:-Injectables) page.
+
+# Types
+
+## Int
+
+## String
+
+## Boolean
+
+## Char
+
+## Decimal
+
+## List
+
+## Object
+An object is a complex type made of primitive types, lists, and/or other `object`.
+
+```
+const person: Object = {
+    name: String = "Bob"
+    age: Int = 33
+    children: [Object] = []
+}
+```
+The value of a field of an `object` can be obtained through dot-notation:
+```
+const age = person.age
+```
+The fields can also be array-referenced:
+```
+const age = person["age"]
+```
+
+The structure of an `object` can be copied:
+```
+const otherPerson: Object = person.copy("Mildred", 78, [person])
+```
+
+If the `object` is declared with a `var` identifier, its fields can be removed:
+```
+person.remove("name")
+```
+or fields can be added through dot notation or array notation:
+```
+person.height: Int = 68
+person["weight"] = 142
+```
+
+Fields can individually hold their own identifier type of `var` or `const`. This is useful for when an `object`'s fields should all be constant except for one.
+```
+const widget = {
+    foo: String = "yoooooo"
+    var bar: Int = 344
+}
+
+widget.bar += 70
+```
+Fields of a `const` variable type cannot be removed or added, even if the field to be removed is a `var`.
+
+## Nullability
