@@ -4,12 +4,12 @@ Syntax for Merideum's request language "Meriad."
 Variables store information during the execution of a request. Variable behavior depends on its identifier type.
 The basic structure of a variable declaration is as follows:
 ```
-IDENTIFIER $VARIABLE_NAME: Type
+IDENTIFIER $VARIABLE_NAME: TYPE
 ```
 
 Some variable types can take a default value:
 ```
-IDENTIFIER $VARIABLE_NAME: Type = $VALUE
+IDENTIFIER $VARIABLE_NAME: TYPE = $VALUE
 ```
 ## var
 An identifier for a variable that is mutable. A `var` does not require a value at declaration time. If the `var` is referenced before a value is set, the request will fail.
