@@ -3,7 +3,7 @@ Merideum is a protocol and framework for accessing web APIs. The user writes req
 
 Example:
 ```
-{
+request {
     inject helloWorldService: HelloWorldService
 
     const message = helloWorldService.sayHello("Foo")
@@ -42,7 +42,7 @@ Going one step further, federation gives Merideum the power to stitch together r
 
 Example:
 ```
-{
+request {
     inject oldWidgetService: WidgetService                                     // 1
     inject newGraphQLWidgetQuery: GraphQLWidgetQuery                           // 2
  
