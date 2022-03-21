@@ -50,7 +50,7 @@ inject helloWorldService: HelloWorldService
 ## List
 
 ## Object
-An object is a complex type made of primitive types, lists, and/or other `object`.
+An object is a complex type made of primitive types, lists, and/or other `object` that are referenced by fields.
 
 ```
 const person: Object = {
