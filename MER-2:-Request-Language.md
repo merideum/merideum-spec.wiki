@@ -59,6 +59,8 @@ The decimal variable declaration must include the number of digits to the left a
 MODIFIER $NAME: decimal($LEFT, $RIGHT)
 ```
 
+Due to the decimal places requirement, the type declaraction must always be included.
+
 Example:
 ```
 var money: decimal(5, 2)
