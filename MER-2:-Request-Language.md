@@ -1,18 +1,24 @@
 Syntax for Merideum's request language "Meriad."
 
 # Variables
-Variables store information during the execution of a request. Variable behavior depends on its identifier type.
+Variables store information during the execution of a request. Variable behavior depends on its modifier type.
 The basic structure of a variable declaration is as follows:
 ```
-IDENTIFIER $VARIABLE_NAME: TYPE
+MODIFIER $VARIABLE_NAME: TYPE
 ```
 
-Some variable types can take a default value:
+Some modifier types can take a default value. If the default value is provided, then the TYPE is optional.
 ```
-IDENTIFIER $VARIABLE_NAME: TYPE = $VALUE
+MODIFIER $VARIABLE_NAME: TYPE = $VALUE
 ```
+
+`TYPE` is optional:
+```
+MODIFIER $VARIABLE_NAME = $VALUE
+```
+
 ## var
-An identifier for a variable that is mutable. A `var` does not require a value at declaration time. If the `var` is referenced before a value is set, the request will fail.
+A modifier for a variable that is mutable. A `var` does not require a value at declaration time. If the `var` is referenced before a value is set, the request will fail.
 
 ```
 var myAge: Int
@@ -23,7 +29,7 @@ myAge = 12
 ```
 
 ## const
-An identifier for a variable that is immutable. A `const` must have a value at declaration time.
+A modifier for a variable that is immutable. A `const` must have a value at declaration time.
 ```
 const myName: String = "Merideum"
 ```
@@ -51,7 +57,7 @@ inject helloWorldService: HelloWorldService
 A list can only take in one type.
 
 ```
-IDENTIFIER $NAME: [$TYPE]
+MODIFIER $NAME: [TYPE]
 ```
 
 Example:
@@ -61,7 +67,7 @@ const shapes: [string]
 
 A list is initialized to empty, but elements can be added within the declaration:
 ```
-MODIFIER $NAME: [$TYPE] = []
+MODIFIER $NAME: [TYPE] = []
 ```
 
 Example:
@@ -71,7 +77,7 @@ const shapes: [string] = ["square", "circle", "rectangle"]
 
 A list can optionally declare whether list elements can be added, updated, or removed. Lists are mutable by default:
 ```
-MODIFIER $NAME: [MODIFIER $TYPE]
+MODIFIER $NAME: [MODIFIER TYPE]
 ```
 
 Example:
@@ -91,13 +97,13 @@ const shapes: [const string]
 ```
 
 ## Object
-An object is a complex type made of primitive types, lists, and/or other `object` that are referenced by fields.
+An object is a complex type made of primitive types, lists, and/or other `object` that are accessed by fields.
 
 ```
-const person: Object = {
+const person: object = {
     name: String = "Bob"
     age: Int = 33
-    children: [Object] = []
+    children: [object] = []
 }
 ```
 The value of a field of an `object` can be obtained through dot-notation:
@@ -111,7 +117,7 @@ const age = person["age"]
 
 The structure of an `object` can be copied:
 ```
-const otherPerson: Object = person.copy("Mildred", 78, [person])
+const otherPerson: object = person.copy("Mildred", 78, [person])
 ```
 
 If the `object` is declared with a `var` identifier, its fields can be removed:
@@ -127,8 +133,8 @@ person["weight"] = 142
 Fields can individually hold their own identifier type of `var` or `const`. This is useful for when an `object`'s fields should all be constant except for one.
 ```
 const widget = {
-    foo: String = "yoooooo"
-    var bar: Int = 344
+    foo: string = "yoooooo"
+    var bar: int = 344
 }
 
 widget.bar += 70
@@ -158,7 +164,7 @@ output message
 ```
 All types will be converted to their JSON representation.
 ```
-const person: Object = {
+const person: object = {
     name = "Bob"
     age = 33
     children: [String] = ["Tommy"]
