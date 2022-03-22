@@ -53,6 +53,17 @@ inject helloWorldService: HelloWorldService
 
 ## Decimal
 
+The decimal variable declaration must include the number of digits to the left and right of the decimal point.
+
+```
+MODIFIER $NAME: decimal($LEFT, $RIGHT)
+```
+
+Example:
+```
+const money: decimal(5, 2)
+```
+
 ## List
 A list can only take in one type.
 
