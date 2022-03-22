@@ -12,9 +12,54 @@ Usually an `injectable` corresponds to a class in the implementing language (but
 
 Kotlin example:
 
-```
+```kotlin
 class HelloWorldService {
     fun sayHello(name: String) = "Hello $name!"
 }
 ```
 The example `injectable`
+
+# Parameters
+
+## Objects
+If a parameter of an `injectable` function is not a primitive, then the `object` within the request must match its structure.
+
+Kotlin Example:
+```kotlin
+data class Person(
+    val name: String,
+    val age: Int
+)
+
+class HelloWorldService {
+    fun sayHello(person: Person) = "Hello ${person.name}!"
+}
+```
+
+Correct Merideum Request:
+```
+request {
+    inject helloWorldService: HelloWorldService
+
+    const person = {
+        name = "Foo",
+        age = 33
+    }
+
+    output message = helloWorldService.sayHello(person)
+}
+```
+
+Incorrect Merideum Request:
+```
+request {
+    inject helloWorldService: HelloWorldService
+
+    const person = {
+        name = "Foo"
+    }
+
+    // This will fail because the `age` field is missing from the person `object`
+    output message = helloWorldService.sayHello(person)
+}
+```
