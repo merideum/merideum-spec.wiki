@@ -22,7 +22,7 @@ The example `injectable`
 # Parameters
 
 ## Objects
-If a parameter of an `injectable` function is not a primitive, then the `object` within the request must match its structure.
+If a parameter of an `injectable` function is not a primitive, then the `object` within the request must match its structure if the implementation server requires it.
 
 Kotlin Example:
 ```kotlin
