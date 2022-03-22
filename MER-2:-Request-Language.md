@@ -56,14 +56,14 @@ inject helloWorldService: HelloWorldService
 The decimal variable declaration must include the number of digits to the left and right of the decimal point.
 
 ```
-MODIFIER $NAME: decimal($LEFT, $RIGHT)
+MODIFIER $NAME: Decimal($LEFT, $RIGHT)
 ```
 
-Due to the decimal places requirement, the type declaraction must always be included.
+Due to the Decimal places requirement, the type declaraction must always be included.
 
 Example:
 ```
-var money: decimal(5, 2)
+var money: Decimal(5, 2)
 ```
 
 ## List
@@ -75,7 +75,7 @@ MODIFIER $NAME: [TYPE]
 
 Example:
 ```
-const shapes: [string]
+const shapes: [String]
 ```
 
 A list is initialized to empty, but elements can be added within the declaration:
@@ -85,7 +85,7 @@ MODIFIER $NAME: [TYPE] = []
 
 Example:
 ```
-const shapes: [string] = ["square", "circle", "rectangle"]
+const shapes: [String] = ["square", "circle", "rectangle"]
 ```
 
 A list can optionally declare whether list elements can be added, updated, or removed. Lists are mutable by default:
@@ -96,17 +96,17 @@ MODIFIER $NAME: [MODIFIER TYPE]
 Example:
 ```
 // `shapes` is a `const` so its value cannot be overridden, but the elements themselves can change.
-const shapes: [var string]
+const shapes: [var String]
 ```
 
 If the `MODIFIER` of the element is `const` then the list's elements must be included in the declaration.
 Correct:
 ```
-const shapes: [const string] = ["square", "circle", "rectangle"]
+const shapes: [const String] = ["square", "circle", "rectangle"]
 ```
 Incorrect:
 ```
-const shapes: [const string]
+const shapes: [const String]
 ```
 
 ## Object
@@ -114,8 +114,8 @@ An object is a complex type made of primitive types, lists, and/or other `object
 
 ```
 const person: object = {
-    name: String = "Bob"
-    age: Int = 33
+    name: string = "Bob"
+    age: int = 33
     children: [object] = []
 }
 ```
@@ -146,8 +146,8 @@ person["weight"] = 142
 Fields can individually hold their own identifier type of `var` or `const`. This is useful for when an `object`'s fields should all be constant except for one.
 ```
 const widget = {
-    foo: string = "yoooooo"
-    var bar: int = 344
+    foo: String = "yoooooo"
+    var bar: Int = 344
 }
 
 widget.bar += 70
