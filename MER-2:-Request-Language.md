@@ -61,7 +61,7 @@ MODIFIER $NAME: decimal($LEFT, $RIGHT)
 
 Example:
 ```
-const money: decimal(5, 2)
+var money: decimal(5, 2)
 ```
 
 ## List
