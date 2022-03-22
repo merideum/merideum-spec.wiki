@@ -48,6 +48,47 @@ inject helloWorldService: HelloWorldService
 ## Decimal
 
 ## List
+A list can only take in one type.
+
+```
+IDENTIFIER $NAME: [$TYPE]
+```
+
+Example:
+```
+const shapes: [string]
+```
+
+A list is initialized to empty, but elements can be added within the declaration:
+```
+MODIFIER $NAME: [$TYPE] = []
+```
+
+Example:
+```
+const shapes: [string] = ["square", "circle", "rectangle"]
+```
+
+A list can optionally declare whether list elements can be added, updated, or removed. Lists are mutable by default:
+```
+MODIFIER $NAME: [MODIFIER $TYPE]
+```
+
+Example:
+```
+// `shapes` is a `const` so its value cannot be overridden, but the elements themselves can change.
+const shapes: [var string]
+```
+
+If the `MODIFIER` of the element is `const` then the list's elements must be included in the declaration.
+Correct:
+```
+const shapes: [const string] = ["square", "circle", "rectangle"]
+```
+Incorrect:
+```
+const shapes: [const string]
+```
 
 ## Object
 An object is a complex type made of primitive types, lists, and/or other `object` that are referenced by fields.
