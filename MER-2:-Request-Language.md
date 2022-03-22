@@ -56,7 +56,7 @@ inject helloWorldService: HelloWorldService
 The decimal variable declaration must include the number of digits to the left and right of the decimal point.
 
 ```
-MODIFIER $NAME: Decimal($LEFT, $RIGHT)
+MODIFIER $NAME: Decimal($LEFT, $RIGHT, $ROUNDING)
 ```
 
 Due to the Decimal places requirement, the type declaraction must always be included.
