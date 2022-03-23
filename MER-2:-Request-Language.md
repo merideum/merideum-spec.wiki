@@ -45,6 +45,12 @@ inject helloWorldService: HelloWorldService
 
 ## Int
 Standard representation for a 32-bit integer.
+
+Example:
+```
+const age: int = 33
+```
+
 ## String
 Standard representation for a string of characters.
 
@@ -74,6 +80,20 @@ Escape characters are referenced with the standard forward slash `\`.
 
 ## Boolean
 Standard representation for a value that is `true` or `false`.
+
+Example
+```
+const hungry: boolean = true
+```
+
+### Built-In Functions
+
+The Not operator `!` can be used to invert a boolean:
+```
+var emptyPlate = true
+
+var hungry = !emptyPlate
+```
 ## Decimal
 
 The decimal variable declaration must include the number of decimal places and rounding mode.
@@ -115,6 +135,37 @@ const shapes: [string] = ["square", "circle", "rectangle"]
 A list can optionally declare whether list elements can be added, updated, or removed. Lists are mutable by default:
 ```
 MODIFIER $NAME: [MODIFIER TYPE]
+```
+
+
+### Built-In Functions
+
+
+List Size:
+```
+const names = ["Bob", "Foo", "Bar"]
+
+output nameCount = names.size()
+```
+
+First:
+```
+output firstElement = names.first()
+```
+
+Last:
+```
+output lastElement = names.last()
+```
+
+Element at index:
+```
+output middleElement = names[1]
+```
+
+Copy Contents:
+```
+output copied = names.copy()
 ```
 
 Example:
@@ -225,3 +276,13 @@ Response Body:
         ]
     }
 }
+
+# Equality
+An Equality statement returns a `boolean`.
+Equal: `$LEFT == $RIGHT`
+Not Equal: `$LEFT != $RIGHT`
+Greater Than: `$LEFT > $RIGHT`
+Less Than: `$LEFT < $RIGHT`
+And: `$LEFT and $RIGHT`
+Or: `$LEFT or $RIGHT`
+Invert: `!$BOOLEAN`
