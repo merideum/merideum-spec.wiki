@@ -25,6 +25,8 @@ If a change must be pushed to a contract, then it is done with a new version. Co
 
 `/merideum/contracts/a39decf3d34k9j3bd/versions/2`
 
+If the contract is called without a version (`/merideum/contracts/a39decf3d34k9j3bd`) then the latest will be used.
+
 # Federation
 In a federated server, the `inject` declaration should include the group id to differentiate injectables with the same name:
 ```
@@ -33,3 +35,6 @@ contract {
     // ...
 }
 ```
+
+# Steps
+Each statement within a contract is a "step". The Merideum server enforces a configurable step limit to prevent infinite loops and keep contracts within reasonable sizes.
