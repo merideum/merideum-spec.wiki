@@ -21,7 +21,7 @@ MODIFIER $VARIABLE_NAME = $VALUE
 A modifier for a variable that is mutable. A `var` does not require a value at declaration time. If the `var` is referenced before a value is set, the request will fail.
 
 ```
-var myAge: Int
+var myAge: int
 
 myAge = 11
 // ...
@@ -31,7 +31,7 @@ myAge = 12
 ## const
 A modifier for a variable that is immutable. A `const` must have a value at declaration time.
 ```
-const myName: String = "Merideum"
+const myName: string = "Merideum"
 ```
 
 ## inject
@@ -50,14 +50,14 @@ Standard representation for a string of characters.
 
 Example:
 ```
-const name: String = "Bob"
+const name: string = "Bob"
 ```
 
 References can included in strings within `${}`
 ```
 const firstName: "Bob"
 const lastName: "Foo"
-const firstAndLastName: String = "${firstName} ${lastName}"
+const firstAndLastName: string = "${firstName} ${lastName}"
 ```
 
 The same works for objects:
@@ -67,7 +67,7 @@ const person = {
     lastName = "Foo"
 }
 
-const firstAndLastName: String = "${person.firstName} ${person.lastName}"
+const firstAndLastName: string = "${person.firstName} ${person.lastName}"
 ```
 
 Escape characters are referenced with the standard forward slash `\`.
@@ -86,7 +86,7 @@ Due to the Decimal places requirement, the type declaration must always be inclu
 
 Example:
 ```
-var money: Decimal(2, "HALF_UP")
+var money: decimal(2, "HALF_UP")
 ```
 
 ## List
@@ -98,7 +98,7 @@ MODIFIER $NAME: [TYPE]
 
 Example:
 ```
-const shapes: [String]
+const shapes: [string]
 ```
 
 A list is initialized to empty, but elements can be added within the declaration:
@@ -108,9 +108,10 @@ MODIFIER $NAME: [TYPE] = []
 
 Example:
 ```
-const shapes: [String] = ["square", "circle", "rectangle"]
+const shapes: [string] = ["square", "circle", "rectangle"]
 ```
 
+### Modification
 A list can optionally declare whether list elements can be added, updated, or removed. Lists are mutable by default:
 ```
 MODIFIER $NAME: [MODIFIER TYPE]
@@ -119,18 +120,23 @@ MODIFIER $NAME: [MODIFIER TYPE]
 Example:
 ```
 // `shapes` is a `const` so its value cannot be overridden, but the elements themselves can change.
-const shapes: [var String]
+const shapes: [var string]
 ```
 
 If the `MODIFIER` of the element is `const` then the list's elements must be included in the declaration.
 Correct:
 ```
-const shapes: [const String] = ["square", "circle", "rectangle"]
+const shapes: [const string] = ["square", "circle", "rectangle"]
 ```
 Incorrect:
 ```
-const shapes: [const String]
+const shapes: [const string]
 ```
+
+### Multi-dimensional lists
+Since `list` is a type, multi-dimensional lists are simple:
+```
+const inventory: [const [var string]]
 
 ## Object
 An object is a complex type made of primitive types, lists, and/or other `object` that are accessed by fields.
@@ -162,15 +168,15 @@ person.remove("name")
 ```
 or fields can be added through dot notation or array notation:
 ```
-person.height: Int = 68
+person.height: int = 68
 person["weight"] = 142
 ```
 
 Fields can individually hold their own identifier type of `var` or `const`. This is useful for when an `object`'s fields should all be constant except for one.
 ```
 const widget = {
-    foo: String = "yoooooo"
-    var bar: Int = 344
+    foo: string = "yoooooo"
+    var bar: int = 344
 }
 
 widget.bar += 70
@@ -203,7 +209,7 @@ All types will be converted to their JSON representation.
 const person: object = {
     name = "Bob"
     age = 33
-    children: [String] = ["Tommy"]
+    children: [string] = ["Tommy"]
 }
 
 output person
