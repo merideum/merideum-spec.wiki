@@ -147,7 +147,7 @@ var emptyPlate = true
 
 var hungry = !emptyPlate
 ```
-##decimal
+## decimal
 
 The decimal variable declaration must include the number of decimal places and rounding mode.
 
