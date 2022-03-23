@@ -53,7 +53,7 @@ Example:
 const name: String = "Bob"
 ```
 
-References can included in strings with the `$` key
+References can included in strings within `${}`
 ```
 const firstName: "Bob"
 const lastName: "Foo"
