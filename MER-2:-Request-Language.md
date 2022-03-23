@@ -43,7 +43,7 @@ inject helloWorldService: HelloWorldService
 
 # Types
 
-## Int
+## int
 Standard representation for a 32-bit integer.
 
 Example:
@@ -51,7 +51,7 @@ Example:
 const age: int = 33
 ```
 
-## String
+## string
 Standard representation for a string of characters.
 
 Example:
@@ -78,7 +78,60 @@ const firstAndLastName: string = "${person.firstName} ${person.lastName}"
 
 Escape characters are referenced with the standard forward slash `\`.
 
-## Boolean
+### Built-In Functions
+
+Strings can be combined with the `+` operator.
+
+```
+const red = "Red"
+
+const orange = "Orange"
+
+const redOrange = red + orange   // "RedOrange"
+```
+
+String length:
+
+```
+const longName = "Smitty Werbenmanjensen"
+
+const length = longName.length()   // 22
+
+```
+
+Return the string with all alphabetical characters lowercased:
+
+```
+const camelName = "SmiTTy WErbeNmAnjEnSEn"
+
+const lowered = camelName.lowercase()   // "smitty werbenmanjensen"
+```
+
+Return the string with all alphabetical characters uppercased:
+
+```
+const camelName = "SmiTTy WErbeNmAnjEnSEn"
+
+const raised = camelName.uppercase()   // "SMITTY WERBENMANJENSEN"
+```
+
+Substring:
+
+```
+const spongebob = "Spongebob Squarepants"
+
+const firstName = spongebob.substring(0, 8)   // "Spongebob"
+```
+
+Character at index:
+
+```
+const spongebob = "Spongebob Squarepants"
+
+const lastNameFirstLetter = spongebob[10]   // "S"
+```
+
+## boolean
 Standard representation for a value that is `true` or `false`.
 
 Example
@@ -94,15 +147,15 @@ var emptyPlate = true
 
 var hungry = !emptyPlate
 ```
-## Decimal
+##decimal
 
 The decimal variable declaration must include the number of decimal places and rounding mode.
 
 ```
-MODIFIER $NAME: Decimal($PLACES, $ROUNDING)
+MODIFIER $NAME: decimal($PLACES, $ROUNDING)
 ```
 
-Due to the Decimal places requirement, the type declaration must always be included.
+Due to the decimal places requirement, the type declaration must always be included.
 
 Example:
 ```
@@ -242,6 +295,39 @@ widget.bar += 70
 Fields of a `const` variable type cannot be removed or added, even if the field to be removed is a `var`.
 
 ## Nullability
+Any type can be marked `nullable` with `?` proceeding the type declaration. The type declaration is required on `nullable` variables.
+
+```
+var account: string?
+
+const hasStorage: boolean? = null
+
+const people: [string?] = ["Bob", null, "Foo"]
+```
+
+If a nullable value is passed into a function parameter that is not nullable, then the result of the function is nullable. If the parameter is null, the result will be null.
+
+```
+const definitelyNull: string? = null
+
+// `result` will be `null`. If the type of `result` is `string` instead of `string?` there would be a syntax error.
+const result: string? = helloWorldService.sayHello(definitelyNull)
+
+```
+
+The Elvis operator `?:` is used to guarantee a value is not nullable.
+
+```
+$NULLABLE ?: $NOTNULLABLE
+```
+
+```
+const definitelyNull: string? = null
+
+const result: string = helloWorldService.sayHello(definitelyNull) ?: "Hello!"
+
+```
+
 
 # Output
 The `output` keyword is used to capture a value that will be sent on the response of a successful request.
