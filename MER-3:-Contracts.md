@@ -5,7 +5,7 @@ Parameters can be passed to a contract and are a part of the request type declar
 
 ```
 contract(name: string, year: int) {
-
+    output name
 }
 ```
 Parameter order matters. If the order is incorrect, then the contract request will fail with a syntax error.
