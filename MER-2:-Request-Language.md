@@ -7,7 +7,7 @@ The basic structure of a variable declaration is as follows:
 MODIFIER $VARIABLE_NAME: TYPE
 ```
 
-Some modifier types can take a default value. If the default value is provided, then the `TYPE` is optional.
+Some variable types accept a value at declaration. If the value is provided, then the `TYPE` is optional.
 ```
 MODIFIER $VARIABLE_NAME: TYPE = $VALUE
 ```
