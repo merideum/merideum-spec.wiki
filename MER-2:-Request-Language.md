@@ -162,7 +162,7 @@ Example:
 var money: decimal(2, "HALF_UP")
 ```
 
-## List
+## list
 A list can only take in one type.
 
 ```
@@ -238,13 +238,13 @@ const shapes: [const string]
 ```
 
 ### Multi-dimensional lists
-Since `list` is a type, multi-dimensional lists are simple:
+Since `list` is a type, multi-dimensional lists are straightforward:
 
 ```
 const inventory: [const [var string]]
 ```
 
-## Object
+## object
 An object is a complex type made of primitive types, lists, and/or other `object` that are accessed by fields.
 
 ```
