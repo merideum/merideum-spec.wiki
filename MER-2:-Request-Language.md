@@ -158,6 +158,7 @@ MODIFIER $NAME: decimal($PLACES, $ROUNDING)
 Due to the decimal places requirement, the type declaration must always be included.
 
 Example:
+
 ```
 var money: decimal(2, "HALF_UP")
 ```
@@ -170,22 +171,26 @@ MODIFIER $NAME: [TYPE]
 ```
 
 Example:
+
 ```
 const shapes: [string]
 ```
 
 A list is initialized to empty, but elements can be added within the declaration:
+
 ```
 MODIFIER $NAME: [TYPE] = []
 ```
 
 Example:
+
 ```
 const shapes: [string] = ["square", "circle", "rectangle"]
 ```
 
 ### Modification
 A list can optionally declare whether list elements can be added, updated, or removed. Lists are mutable by default:
+
 ```
 MODIFIER $NAME: [MODIFIER TYPE]
 ```
@@ -193,8 +198,8 @@ MODIFIER $NAME: [MODIFIER TYPE]
 
 ### Built-In Functions
 
-
 List Size:
+
 ```
 const names = ["Bob", "Foo", "Bar"]
 
@@ -202,23 +207,44 @@ output nameCount = names.size()
 ```
 
 First:
+
 ```
 output firstElement = names.first()
 ```
 
 Last:
+
 ```
 output lastElement = names.last()
 ```
 
 Element at index:
+
 ```
 output middleElement = names[1]
 ```
 
 Copy Contents:
+
 ```
 output copied = names.copy()
+```
+
+Filter out `null` values:
+
+```
+const names: [string?] = ["Bob", null, "Foo"]
+
+// `filterNulls()` returns a non nullable list so `filtered` is type `[string]`
+const filtered = names.filterNulls()   // ["Bob", "Foo"]
+```
+
+Is Empty
+
+```
+const isEmpty = names.isEmpty()   // false
+
+const isNotEmpty = names.isNotEmpty()   // true
 ```
 
 Example:
@@ -328,6 +354,15 @@ const result: string = helloWorldService.sayHello(definitelyNull) ?: "Hello!"
 
 ```
 
+Nullable variables have access to the `isNull()` and `isNotNull()` functions to make conditions more expressive.
+
+```
+if (person.name != null) { }
+
+// or 
+
+if (person.name.isNotNull()) { }
+```
 
 # Output
 The `output` keyword is used to capture a value that will be sent on the response of a successful request.
