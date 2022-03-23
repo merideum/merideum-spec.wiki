@@ -76,4 +76,40 @@ Response Body on success:
 The output can be added to at any point in the request code.
 
 ## Errors
-The `error` keyword is used to add errors to be sent on an unsuccessful response.
+The `error` keyword is used to add errors to be sent on an unsuccessful response. The built-in `fail()` function is used alongside it to immediately exit the request and return all errors on the response
+
+```
+const errorMessage = "Name not found!"
+
+error message = errorMessage
+
+const anotherError = "Yep. Another error happened!"
+
+error otherMessage = anotherError
+
+fail()
+```
+
+Response Body:
+```json
+{
+    "errors": {
+        "messsage": "Name not found!",
+        "anotherMessage": "Yep. Another error happened!"
+    }
+}
+```
+
+`errors` is a built-in `var` `object` and therefore has list functions like checking the size to see if errors have been added previously in the request.
+
+```
+if (errors.size() > 0) {
+    helloWorldService.sayHello()
+} else {
+    fail()
+}
+```
+
+> The `error` keyword is a wrapper for `errors["errorName"] = errorValue`
+
+If `fail()` is not called and there are no other request errors, then the request is assumed to be successful, even if errors have been added to the `errors` object.
