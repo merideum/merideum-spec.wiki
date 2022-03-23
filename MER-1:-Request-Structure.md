@@ -56,3 +56,19 @@ Response Body on success:
     }
 }
 ```
+
+If the output value is a variable and the variable name would match the output name, the output name can be omitted:
+```
+const name = "Bob"
+
+output name
+```
+
+Response Body on success:
+```json
+{
+    "output": {
+        "name": "Bob"
+    }
+}
+```
