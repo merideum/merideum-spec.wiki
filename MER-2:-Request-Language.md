@@ -186,8 +186,10 @@ const shapes: [const string]
 
 ### Multi-dimensional lists
 Since `list` is a type, multi-dimensional lists are simple:
+
 ```
 const inventory: [const [var string]]
+```
 
 ## Object
 An object is a complex type made of primitive types, lists, and/or other `object` that are accessed by fields.
@@ -199,11 +201,15 @@ const person: object = {
     children: [object] = []
 }
 ```
+
 The value of a field of an `object` can be obtained through dot-notation:
+
 ```
 const age = person.age
 ```
+
 The field value can also be obtained through array-notation:
+
 ```
 const age = person["age"]
 ```
@@ -232,17 +238,20 @@ const widget = {
 
 widget.bar += 70
 ```
+
 Fields of a `const` variable type cannot be removed or added, even if the field to be removed is a `var`.
 
 ## Nullability
 
 # Output
 The `output` keyword is used to capture a value that will be sent on the response of a successful request.
+
 ```
 const message = "Hello World!"
 
 output message = message
 ```
+
 Response (in JSON):
 ```json
 {
@@ -250,6 +259,7 @@ Response (in JSON):
 }
 ```
 If the variable name can match the output field name, the `output` statement can be simplified:
+
 ```
 const message = "Hello World!"
 
@@ -276,13 +286,14 @@ Response Body:
         ]
     }
 }
+```
 
 # Equality
 An Equality statement returns a `boolean`.
-Equal: `$LEFT == $RIGHT`
-Not Equal: `$LEFT != $RIGHT`
-Greater Than: `$LEFT > $RIGHT`
-Less Than: `$LEFT < $RIGHT`
-And: `$LEFT and $RIGHT`
-Or: `$LEFT or $RIGHT`
-Invert: `!$BOOLEAN`
+* Equal: `$LEFT == $RIGHT`
+* Not Equal: `$LEFT != $RIGHT`
+* Greater Than: `$LEFT > $RIGHT`
+* Less Than: `$LEFT < $RIGHT`
+* And: `$LEFT and $RIGHT`
+* Or: `$LEFT or $RIGHT`
+* Invert: `!$BOOLEAN`
