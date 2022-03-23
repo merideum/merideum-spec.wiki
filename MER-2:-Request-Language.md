@@ -320,8 +320,8 @@ widget.bar += 70
 
 Fields of a `const` variable type cannot be removed or added, even if the field to be removed is a `var`.
 
-## Struct
-A `struct` is a reusable representation of an `object`.
+## struct
+A `struct` is a reusable representation of an `object`. A `struct` is not initialized itself.
 ```
 struct person = {
     name: string
