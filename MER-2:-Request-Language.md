@@ -57,7 +57,7 @@ References can included in strings within `${}`
 ```
 const firstName: "Bob"
 const lastName: "Foo"
-const firstAndLastName: String = "${firstName} {$lastName}"
+const firstAndLastName: String = "${firstName} ${lastName}"
 ```
 
 The same works for objects:
