@@ -72,3 +72,8 @@ Response Body on success:
     }
 }
 ```
+
+The output can be added to at any point in the request code.
+
+## Errors
+The `error` keyword is used to add errors to be sent on an unsuccessful response. Teh error s
