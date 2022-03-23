@@ -20,6 +20,9 @@ Parameters are passed in the Request Body of the call to the contract in json:
 }
 ```
 
+# Steps
+Each statement within a contract is a "step". The Merideum server enforces a configurable step limit to prevent infinite loops and keep contracts within reasonable sizes.
+
 # Immutability
 If a change must be pushed to a contract, then it is done with a new version. Consumers of the existing contract version will need to update to the new version.
 
@@ -35,6 +38,3 @@ contract {
     // ...
 }
 ```
-
-# Steps
-Each statement within a contract is a "step". The Merideum server enforces a configurable step limit to prevent infinite loops and keep contracts within reasonable sizes.
