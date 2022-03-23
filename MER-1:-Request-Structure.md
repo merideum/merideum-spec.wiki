@@ -76,7 +76,9 @@ Response Body on success:
 The output can be added to at any point in the request code.
 
 ## Errors
-The `error` keyword is used to add errors to be sent on an unsuccessful response. The built-in `fail()` function is used alongside it to immediately exit the request and return all errors on the response
+
+### Handled Errors
+The `error` keyword is used to add errors to be sent on an unsuccessful response. The built-in `fail()` function is used alongside it to immediately exit the request and return all errors on the response.
 
 ```
 const errorMessage = "Name not found!"
@@ -113,3 +115,19 @@ if (errors.size() > 0) {
 > The `error` keyword is a wrapper for `errors["errorName"] = errorValue`
 
 If `fail()` is not called and there are no other request errors, then the request is assumed to be successful, even if errors have been added to the `errors` object.
+
+### Unhandled Errors
+Unhandled errors are errors created by the implementation server due to invalid syntax, `injectable` execution, authorization, step limit, pretty much any error not explicitly set by the request. Unhandled errors will supersede handled errors if handled errors were set before the `fail()` function is called.
+
+## Headers
+Headers can be retrieved with the built-in `headers` `const` `object`. All headers are `string` and `nullable` if not built-in to Merideum.
+
+```
+// `correlationId` will be a `string?`.
+const correlationId = headers.correlationId
+```
+
+```
+// This is better because `correlationId` will not be `nullable`.
+const correlationId = headers.correlationId ?: uuid.gen4().string()
+```
