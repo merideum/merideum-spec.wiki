@@ -320,6 +320,22 @@ widget.bar += 70
 
 Fields of a `const` variable type cannot be removed or added, even if the field to be removed is a `var`.
 
+## Struct
+A `struct` is a reusable representation of an `object`.
+```
+struct person = {
+    name: string
+    age: int
+    children: [person]
+}
+```
+
+An `object` is created from a `struct`, similarly to `object.copy()`.
+
+```
+const bob = person.new("Bob", 33, [])
+```
+
 ## Nullability
 Any type can be marked `nullable` with `?` proceeding the type declaration. The type declaration is required on `nullable` variables.
 
