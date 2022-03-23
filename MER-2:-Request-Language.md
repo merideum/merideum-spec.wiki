@@ -44,26 +44,49 @@ inject helloWorldService: HelloWorldService
 # Types
 
 ## Int
-
+Standard representation for a 32-bit integer.
 ## String
-
-## Boolean
-
-## Char
-
-## Decimal
-
-The decimal variable declaration must include the number of digits to the left and right of the decimal point.
-
-```
-MODIFIER $NAME: Decimal($LEFT, $RIGHT, $ROUNDING)
-```
-
-Due to the Decimal places requirement, the type declaraction must always be included.
+Standard representation for a string of characters.
 
 Example:
 ```
-var money: Decimal(5, 2)
+const name: String = "Bob"
+```
+
+References can included in strings with the `$` key
+```
+const firstName: "Bob"
+const lastName: "Foo"
+const firstAndLastName: String = "${firstName} {$lastName}"
+```
+
+The same works for objects:
+```
+const person = {
+    firstName = "Bob",
+    lastName = "Foo"
+}
+
+const firstAndLastName: String = "${person.firstName} ${person.lastName}"
+```
+
+Escape characters are referenced with the standard forward slash `\`.
+
+## Boolean
+Standard representation for a value that is `true` or `false`.
+## Decimal
+
+The decimal variable declaration must include the number of decimal places and rounding mode.
+
+```
+MODIFIER $NAME: Decimal($PLACES, $ROUNDING)
+```
+
+Due to the Decimal places requirement, the type declaration must always be included.
+
+Example:
+```
+var money: Decimal(2, "HALF_UP")
 ```
 
 ## List
