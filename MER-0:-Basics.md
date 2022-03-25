@@ -15,7 +15,9 @@ request {
 JSON Response:
 ```json
 {
-    "message": "Hello Foo!"
+    "output": {
+        "message": "Hello Foo!"
+    }
 }
 ```
 
