@@ -392,7 +392,9 @@ output message = message
 Response (in JSON):
 ```json
 {
-    "message": "Hello World!"
+    "output": {
+        "message": "Hello World!"
+    }
 }
 ```
 If the variable name can match the output field name, the `output` statement can be simplified:
@@ -415,12 +417,14 @@ output person
 Response Body:
 ```json
 {
-    "person": {
-        "name": "Bob",
-        "age": 33,
-        "children": [
-            "Tommy"
-        ]
+    "output": {
+        "person": {
+            "name": "Bob",
+            "age": 33,
+            "children": [
+                "Tommy"
+            ]
+        }
     }
 }
 ```
