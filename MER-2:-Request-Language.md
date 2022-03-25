@@ -59,11 +59,11 @@ Example:
 const name: string = "Bob"
 ```
 
-References can included in strings within `${}`
+References can included in strings when the string begins with `$`.
 ```
 const firstName: "Bob"
 const lastName: "Foo"
-const firstAndLastName: string = "${firstName} ${lastName}"
+const firstAndLastName: string = $"{firstName} {lastName}"
 ```
 
 The same works for objects:
