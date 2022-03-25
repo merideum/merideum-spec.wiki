@@ -93,8 +93,10 @@ class GraphQLWidgetQuery(client: GraphQLClient) {
 Example successful response:
 ```json
 {
-    "widget": {
-        "id": "123456789"
+    "output": {
+        "widget": {
+            "id": "123456789"
+        }
     }
 }
 ```
@@ -103,7 +105,7 @@ Example unsuccessful response:
 
 ```json
 {
-    "errors": [
+    "errors": {
         "message": "The Widget could not be found by oldId: 123456789"
-    ]
+    }
 }
