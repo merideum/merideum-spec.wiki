@@ -35,7 +35,7 @@ Requests can be "saved" to the Merideum server to be reused later. These are cal
 Dependencies are APIs that can be "injected" into the request to fulfill a function. Dependencies are written in the language-specific implementation of Merideum. A dependency can do anything: retrieve data, evaluate complex business logic, save data to a database, etc. Within the request, the dependency is just an interface.
 
 # Federation
-Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request if it is exposed as an `injectable` within Merideum.
+Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request if it is exposed as a dependency within Merideum.
 
 Example:
 > Someone has written a GraphQL client in C# and published it to Nuget. Someone else exposes that client as a dependency in their C# Merideum sub-service. Now the GraphQL client can be injected in any request to the parent Merideum server.
