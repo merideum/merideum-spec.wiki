@@ -31,7 +31,7 @@ If a change must be pushed to a contract, then it is done with a new version. Co
 If the contract is called without a version (`/merideum/contracts/a39decf3d34k9j3bd`) then the latest will be used.
 
 # Federation
-In a federated server, the `inject` declaration should include the group id to differentiate injectables with the same name:
+In a federated server, the `inject` declaration should include the group id to differentiate dependencies with the same name:
 ```
 contract {
     inject helloWorldService: org.merideum.HelloWorldService
