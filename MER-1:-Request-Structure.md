@@ -117,7 +117,7 @@ if (errors.size() > 0) {
 If `fail()` is not called and there are no other request errors, then the request is assumed to be successful, even if errors have been added to the `errors` object.
 
 ### Unhandled Errors
-Unhandled errors are errors created by the implementation server due to invalid syntax, `injectable` execution, authorization, step limit, pretty much any error not explicitly set by the request. Unhandled errors will supersede handled errors if handled errors were set before the `fail()` function is called.
+Unhandled errors are errors created by the implementation server due to invalid syntax, dependency execution, authorization, step limit, pretty much any error not explicitly set by the request. Unhandled errors will supersede handled errors if handled errors were set before the `fail()` function is called.
 
 ## Headers
 Headers can be retrieved with the built-in `headers` `const` `object`. All headers are `string` and `nullable` if not built-in to Merideum.
