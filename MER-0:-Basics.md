@@ -31,14 +31,14 @@ class HelloWorldService {
 # Contracts
 Requests can be "saved" to the Merideum server to be reused later. These are called `contracts`. Contracts are immutable, can have parameters, and can be "trusted" by the server. This lets the server offload some of its logic (like input parsing and validation) to this new `contract layer` and reduce duplication and requests by telling clients to use the contracts instead.
 
-# Injectables
-`Injectables` are APIs that can be "injected" into the request to fulfill a function. `Injectables` are fulfilled by the language-specific implementation of Merideum. The `Injectable` implementation can do anything: retrieve data, evaluate complex business logic, save data to a database, etc. Within the request, the `injectable` is an interface.
+# Dependencies
+Dependencies are APIs that can be "injected" into the request to fulfill a function. Dependencies are written in the language-specific implementation of Merideum. A dependency can do anything: retrieve data, evaluate complex business logic, save data to a database, etc. Within the request, the dependency is just an interface.
 
 # Federation
 Merideum's abstract nature makes federation easy and federation is built-in to the framework. This makes the usage of libraries even more powerful--a library could exist in one language (dotnet, java, etc.) but is usable in any request if it is exposed as an `injectable` within Merideum.
 
 Example:
-> Someone has written a GraphQL client in C# and published it to Nuget. Someone else exposes that client as an `Injectable` in their C# Merideum sub-service. Now the GraphQL client can be injected in any request to the parent Merideum server.
+> Someone has written a GraphQL client in C# and published it to Nuget. Someone else exposes that client as a dependency in their C# Merideum sub-service. Now the GraphQL client can be injected in any request to the parent Merideum server.
 
 Going one step further, federation gives Merideum the power to stitch together requests to REST APIs, SOAP services, GraphQL services, RPCs, and any other web service regardless of implementation or client. This effectively allows teams to connect APIs that were previously disparate. 
 
