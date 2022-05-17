@@ -3,9 +3,9 @@ Merideum is a framework for dynamically accessing web APIs. The user writes requ
 
 Example:
 ```
-request {
-    inject helloWorldService: HelloWorldService
+import helloWorldService: HelloWorldService
 
+run helloWorld() {
     const message = helloWorldService.sayHello("Foo")
 
     output message = message
@@ -44,10 +44,10 @@ Going one step further, federation gives Merideum the power to stitch together r
 
 Example:
 ```
-request {
-    inject oldWidgetService: WidgetService                                     // 1
-    inject newGraphQLWidgetQuery: GraphQLWidgetQuery                           // 2
- 
+import oldWidgetService: WidgetService                                          // 1
+import newGraphQLWidgetQuery: GraphQLWidgetQuery                                // 2
+
+run dataFromEverywhere() {
     const oldId: String = oldWidgetApiWrapper.getEntityByName("Joe")           // 3
     const entityGraph: Object = newGraphQLWidgetQuery.getWidgetByOldId(oldId)  // 4
 
@@ -83,8 +83,8 @@ class GraphQLWidgetQuery(client: GraphQLClient) {
 }
 ```
 
-3. Calls the `getEntityById` function from the injected `oldWidgetService` and sets the result to an immutable variable `oldId`.
-4. Calls the `getWidgetByOldId` function from the injected `newGraphQLWidgetQuery` and sets the result to an immutable variable `entityGraph`.
+3. Calls the `getEntityById` function from the imported `oldWidgetService` and sets the result to an immutable variable `oldId`.
+4. Calls the `getWidgetByOldId` function from the imported `newGraphQLWidgetQuery` and sets the result to an immutable variable `entityGraph`.
 5. Use an `if` statement to check if the `entityGraph` response is `null`.
 6. If the `entityGraph` is not `null`, output the value.
 7. If the `entityGraph` is `null`, add an error to the response.
