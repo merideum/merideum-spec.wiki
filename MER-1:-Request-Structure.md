@@ -1,33 +1,33 @@
 # Request Body
-The request body begins with a declaration of the request type `request` or `contract`.
+The request body begins with a declaration of the `run` block and the name of the request:
 
 ```
-request {
+run myRequestName {
 
 }
 ```
 
-All `inject` declaration should be done at the top of the `request`.
+Dependencies are imported before the `run` block.
 
 Incorrect:
 ```
-request {
-    inject helloWorldService: HelloWorldService
-    
+import helloWorldService: HelloWorldService
+
+run helloWorld {    
     const name = "Bob"
 
     helloWorldService.sayHello(name)
-
-    inject widgetProvider: WidgetProvider
 }
+
+import widgetProvider: WidgetProvider
 ```
 
 Correct:
 ```
-request {
-    inject helloWorldService: HelloWorldService
-    inject widgetProvider: WidgetProvider
+import helloWorldService: HelloWorldService
+import widgetProvider: WidgetProvider
 
+run correctHelloWorld {
     const name = "Bob"
 
     helloWorldService.sayHello(name)
@@ -37,7 +37,7 @@ request {
 The request contains built-in objects and functions that can be manipulated.
 
 ## Output
-The `output` keyword is used to add a value to the output that is sent with a successful response. The output is in JSON format.
+The `run` block is different from a normal function in that its return value is cascaded. The `output` keyword is used to add a value to that cascading output. In a server request that output is sent with a successful response. The output is in JSON format.
 
 ```
 output $OUTPUT_NAME = $OUTPUT_VALUE
