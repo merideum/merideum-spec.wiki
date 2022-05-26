@@ -34,12 +34,12 @@ A modifier for a variable that is immutable. A `const` must have a value at decl
 const myName: string = "Merideum"
 ```
 
-## inject
-`inject` is used to denote a variable should reference an `injectable`.
+## import
+`import` is used to denote a variable should reference a dependency.
 ```
-inject helloWorldService: HelloWorldService
+import helloWorldService: HelloWorldService
 ```
-`inject` variables are very powerful and explained in the [Injectables](https://github.com/merideum/merideum-spec/wiki/MER-4:-Injectables) page. `inject` variables are immutable.
+`import` variables are very powerful and explained in the [Injectables](https://github.com/merideum/merideum-spec/wiki/MER-4:-Injectables) page. `import` variables are immutable and must be declared first at the top of the file.
 
 # Types
 
